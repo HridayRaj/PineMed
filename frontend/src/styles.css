@@ -1,0 +1,66 @@
+.card { box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
+:root {
+	--pine-green: #237227;
+	--pine-dark: #427A43;
+	--pine-white: #ffffff;
+}
+
+body { background: #f8f9fa; color: #222 }
+
+/* Navbar and primary colors */
+.navbar { background-color: var(--pine-green) !important; }
+.navbar .navbar-brand, .navbar .nav-link, .navbar .btn { color: var(--pine-white) !important; font-weight: 700; }
+
+.btn-primary {
+	background-color: var(--pine-dark);
+	border-color: var(--pine-dark);
+}
+.btn-primary:hover {
+	background-color: #356b3a;
+	border-color: #356b3a;
+}
+
+/* Chat sidebar styling */
+.chat-sidebar { background: linear-gradient(180deg, var(--pine-green), var(--pine-dark)); border: none; }
+.chat-sidebar .card-title { color: var(--pine-white); }
+.chat-history { max-height: calc(100vh - 260px); overflow: auto; }
+.chat-item { background: var(--pine-white); color: #222; border-radius: 6px; }
+.chat-sidebar .form-control { background: rgba(255,255,255,0.95); }
+
+/* Conversation list (ChatGPT-like) */
+.chat-list { padding: 4px; }
+.chat-list-item { cursor: pointer; border-radius: 8px; }
+.chat-list-item .avatar { width: 36px; height: 36px; border-radius: 6px; background: rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:var(--pine-white); font-weight:600 }
+.chat-list-item .chat-ts { color: rgba(255,255,255,0.85); }
+.chat-list-item.selected { background: rgba(255,255,255,0.12); }
+.chat-list-item:hover { background: rgba(255,255,255,0.06); }
+.chat-list-item .text-truncate { max-width: 180px; }
+
+/* Request form styling */
+.request-form .form-label { font-weight: 700; }
+.request-form .large-input { padding: 0.9rem 1rem; font-size: 1.05rem; border-radius: 0.5rem; }
+.request-form .form-control:hover { border-color: var(--pine-green); box-shadow: 0 0 0 0.12rem rgba(35,114,39,0.08); }
+.request-form .form-control:focus { border-color: var(--pine-green); box-shadow: 0 0 0 0.18rem rgba(35,114,39,0.14); }
+
+/* Checkboxes: larger and dark green when checked */
+.request-form .form-check-input { width: 1.25rem; height: 1.25rem; }
+.request-form .form-check-input:checked { background-color: var(--pine-dark); border-color: var(--pine-dark); }
+.request-form .form-check-input:focus { box-shadow: 0 0 0 0.12rem rgba(66,122,67,0.12); }
+
+
+/* Position sidebar at the left corner on larger screens and push main content */
+@media (min-width: 768px) {
+	.chat-sidebar {
+		position: fixed;
+		left: 1rem;
+		top: 4.5rem; /* below navbar */
+		width: 320px;
+		height: calc(100vh - 5rem);
+		z-index: 1030;
+	}
+
+	/* Add left margin to main content so it doesn't sit under the fixed sidebar */
+	.main-with-sidebar { margin-left: 352px; }
+}
+
