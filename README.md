@@ -1,76 +1,223 @@
 # Autonomous Medicine Purchase Agent
 
-This repository contains a demo FastAPI backend, a React frontend, and small mocked pharmacy datasets. An LLM-based orchestrator agent selects the best pharmacy and initiates payments via Pine Labs (MCP) APIs.
+An **AI-powered autonomous commerce system** that helps patients automatically refill essential medicines by discovering pharmacies, comparing prices, checking insurance eligibility, and completing payments through Pine Labs.
 
-Project layout
-- `server/`: FastAPI backend, agents, services, tools, and mock pharmacy data.
-- `frontend/`: React UI (chat interface, orders, subscriptions pages).
+This project demonstrates how **AI agents can understand intent, make decisions, and autonomously execute commerce and payment actions**.
 
-Quick overview
-- User submits a medicine request (chat or form) from the frontend.
-- The agent extracts the medicine name, calls tools to search pharmacies, checks insurance, selects the best option, and initiates a Pine Labs checkout or autopay mandate.
-- Orders and subscriptions are persisted in a local SQLite DB (`server/app.db`). A background scheduler runs the subscription charging agent.
+---
 
-Important files
-- Backend entry: [server/main.py](server/main.py)
-- DB models: [server/models/db_models.py](server/models/db_models.py)
-- Pharmacy tools: [server/tools/pharmacy_tool.py](server/tools/pharmacy_tool.py)
-- Pine Labs wrapper: [server/services/pinelabs_service.py](server/services/pinelabs_service.py)
-- Orchestrator agent: [server/agent/orchestrator_agent.py](server/agent/orchestrator_agent.py)
-- Orchestrator routes: [server/routes/orchestrator_routes.py](server/routes/orchestrator_routes.py)
-- Mock data folder: [server/mock_data](server/mock_data)
+# Problem
 
-Requirements
-- Python 3.10+ (recommend using a venv)
-- Node.js + npm (for frontend)
+Patients with **chronic illnesses** (diabetes, hypertension, thyroid disorders, etc.) require **regular medication refills**.
 
-Environment
-Copy `.env.example` to `.env` and fill required values (Pine Labs credentials, Gemini/API keys if you will use the real LLM). See [server/.env.example](server/.env.example).
+Today the process is fragmented and manual:
 
-Backend: setup & run
-1. Create and activate a Python venv
+- Patients must search across multiple pharmacy platforms  
+- Compare medicine availability and pricing  
+- Check whether medicines are insurance-covered  
+- Manually place orders and complete payments  
 
-    Windows (PowerShell):
+For elderly patients or those with multiple medications, this becomes **time-consuming, repetitive, and error-prone**.
 
-        python -m venv .venv
-        .\.venv\Scripts\Activate.ps1
+In many cases, missed refills can lead to **serious health risks**.
 
-2. Install Python requirements
+---
 
-        pip install -r server/requirements.txt
+# Solution
 
-3. Start the server (uvicorn)
+This project introduces an **Autonomous Medicine Purchase Agent** that automates the entire refill process.
 
-        uvicorn server.main:app --reload --host 0.0.0.0 --port 8000
+The system uses **AI agents and intelligent payment orchestration** to:
 
-Frontend: setup & run
-1. Install dependencies
+1. Understand a patient's medication request
+2. Search multiple pharmacies
+3. Compare prices and availability
+4. Check insurance eligibility
+5. Select the best purchasing option
+6. Initiate secure checkout using Pine Labs payment APIs
 
-        cd frontend
-        npm install
+Instead of the user navigating multiple platforms, the **AI agent performs the entire commerce workflow autonomously**.
 
-2. Start the frontend (project uses a simple React setup)
+---
 
-        npm start
+# How AI is Used
 
-APIs (high level)
-- POST `/chat` — chat endpoint handled by the commerce agent. See [server/main.py](server/main.py)
-- POST `/orders/agent-create` — agent-based one-time purchase flow. See [server/routes/agent_routes.py](server/routes/agent_routes.py)
-- POST `/subscription/create` — create subscription and generate autopay mandate. See [server/routes/subscription_routes.py](server/routes/subscription_routes.py)
-- Orchestrator agent route: POST `/agent/order` — higher-level LLM-driven orchestration. See [server/routes/orchestrator_routes.py](server/routes/orchestrator_routes.py)
+The system uses an **LLM-powered orchestration agent** that coordinates multiple tools to execute the commerce workflow.
 
-Notes & development
-- Mock pharmacies: `server/mock_data` contains multiple JSON files (Apollo, MedPlus, Tata) used by `server/tools/pharmacy_tool.py`.
-- Pine Labs integration in `server/services/pinelabs_service.py` requires valid credentials and network access. For local testing you can mock those calls or enable a mock-mode.
-- Subscription activation currently expects a mandate approval flow; a webhook to mark mandates active may be required for end-to-end autopay demos.
+The agent can:
 
-Testing & utilities
-- Database is SQLite (`server/app.db`) and auto-created on startup by SQLAlchemy.
-- Scheduler uses APScheduler and starts at FastAPI startup (see `server/tasks/scheduler.py`).
+- Interpret natural language medicine requests  
+- Plan multi-step actions  
+- Call tools for pharmacy search and insurance checks  
+- Compare options and choose the optimal purchase  
+- Initiate payments automatically  
 
-Next recommended steps
-- Add a local mock-mode for Pine Labs responses so the frontend and agent flows can be demoed without credentials.
-- Add unit tests for the agent and tools and a simple Postman collection for the core routes.
+This demonstrates **agentic commerce**, where AI systems can make decisions and perform transactions on behalf of users.
 
-License & credits
-- This code was scaffolded for the Pine hackathon demo and is intended for educational/demonstration purposes.
+---
+
+# Pine Labs Payment Integration
+
+Payments are executed through **Pine Labs APIs via MCP integration**.
+
+Once the AI agent selects the optimal pharmacy option:
+
+1. The agent generates a payment request  
+2. Pine Labs creates a checkout session  
+3. The user completes payment securely  
+4. The order is confirmed and processed  
+
+This allows the system to connect **AI-driven decision making with real-world payment infrastructure**.
+
+---
+
+# Architecture Overview
+
+### Frontend
+React-based UI for chat, orders, and subscriptions.
+
+### Backend
+FastAPI service responsible for agent orchestration and tool execution.
+
+### AI Agent
+LLM-powered orchestration agent that plans and executes the commerce workflow.
+
+### Tools Layer
+Modules used by the agent to interact with external systems:
+
+- Pharmacy Search Tool  
+- Insurance Coverage Tool  
+- Pharmacy Selection Tool  
+- Pine Labs Payment Tool  
+
+### Mock Data Layer
+Simulated pharmacy inventories used during development.
+
+---
+
+# Agent Workflow
+
+Example flow:
+
+User Request  
+"Refill Metformin"
+
+AI Agent executes:
+
+1. Extract medicine name from request  
+2. Search multiple pharmacies for availability  
+3. Compare prices and delivery times  
+4. Check insurance eligibility  
+5. Select the best option  
+6. Create payment request via Pine Labs  
+7. Redirect user to secure checkout  
+
+This demonstrates **end-to-end autonomous commerce execution**.
+
+---
+
+# Project Structure
+
+
+Lightweight FastAPI scaffold for the AI commerce orchestration backend.
+
+To run locally (from this folder):
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Endpoints:
+- `POST /chat` — accept `user_message` and returns `payment_link`
+- `GET /orders` — list placed orders
+- `GET /subscriptions` — list recurring subscriptions
+
+### Key Files
+
+Backend Entry  
+`server/main.py`
+
+Orchestrator Agent  
+`server/agent/orchestrator_agent.py`
+
+Pharmacy Tools  
+`server/tools/pharmacy_tool.py`
+
+Pine Labs Service  
+`server/services/pinelabs_service.py`
+
+Database Models  
+`server/models/db_models.py`
+
+---
+
+# Technology Stack
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- APScheduler
+
+### AI
+- LLM-based orchestration agent
+- Tool calling architecture
+
+### Frontend
+- React
+
+### Payments
+- Pine Labs APIs (via MCP integration)
+
+### Infrastructure
+- AWS services (Bedrock for LLM calls)
+
+---
+
+# Key Features
+
+- AI-powered medicine ordering
+- Autonomous decision-making agent
+- Multi-pharmacy price comparison
+- Insurance eligibility checks
+- Secure payments via Pine Labs
+- Subscription support for recurring medicines
+
+---
+
+# Demo Scenarios
+
+### Medicine Purchase
+
+User asks the system to refill a medicine.
+
+The AI agent searches pharmacies, compares prices, and initiates payment through Pine Labs.
+
+### Medicine Subscription
+
+Users can create recurring subscriptions for long-term medications.  
+The system automatically triggers periodic payments and refills.
+
+---
+
+# Future Improvements
+
+- Integration with real pharmacy APIs
+- Insurance provider APIs for real eligibility checks
+- Prescription verification workflows
+- Automated doctor reminders and follow-ups
+
+---
+
+# Why This Matters
+
+This project demonstrates the potential of **Agentic Commerce**, where AI systems can independently perform real-world economic actions.
+
+By combining **AI agents with payment infrastructure**, we can create systems that move beyond recommendations to **fully automated commerce execution**.
+
+---
+
+# License
+
+This project was built for the **Pine Labs Hackathon** and is intended for demonstration and educational purposes.
